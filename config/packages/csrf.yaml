@@ -1,0 +1,8 @@
+# Stateful CSRF protection for forms — tokens are stored in the session
+# and validated server-side. Simpler and easier to test than the stateless mode.
+framework:
+    form:
+        csrf_protection:
+            token_id: submit
+
+    csrf_protection: ~

@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create Account - Our Store{% endblock %}
+
+{% block body %}
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ label }} alert-dismissible fade show">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <h2 class="card-title mb-4">Create an Account</h2>
+                        {{ form_start(registerForm) }}
+                            <div class="mb-3">
+                                {{ form_label(registerForm.fullName, null, { label_attr: { class: 'form-label' } }) }}
+                                {{ form_widget(registerForm.fullName) }}
+                                {{ form_errors(registerForm.fullName) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_label(registerForm.email, null, { label_attr: { class: 'form-label' } }) }}
+                                {{ form_widget(registerForm.email) }}
+                                {{ form_errors(registerForm.email) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_label(registerForm.plainPassword.first, null, { label_attr: { class: 'form-label' } }) }}
+                                {{ form_widget(registerForm.plainPassword.first) }}
+                                {{ form_errors(registerForm.plainPassword.first) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_label(registerForm.plainPassword.second, null, { label_attr: { class: 'form-label' } }) }}
+                                {{ form_widget(registerForm.plainPassword.second) }}
+                                {{ form_errors(registerForm.plainPassword.second) }}
+                            </div>
+                            <div class="mb-3 form-check">
+                                {{ form_widget(registerForm.agreeTerms) }}
+                                {{ form_label(registerForm.agreeTerms) }}
+                                {{ form_errors(registerForm.agreeTerms) }}
+                            </div>
+                            <div class="d-grid"><button type="submit" class="btn btn-success btn-lg">Sign Up</button></div>
+                        {{ form_end(registerForm) }}
+                        <hr class="my-4">
+                        <p class="text-center text-muted">Already have an account? <a href="{{ path('app_login') }}" class="text-decoration-none">Sign in</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
